@@ -41,7 +41,7 @@ const elements = {
   downloadSvg: document.querySelector("#download-svg")
 };
 
-const qrCode = new QRCodeStyling(getOptions());
+let qrCode = new QRCodeStyling(getOptions());
 qrCode.append(elements.qr);
 
 function svgDataUrl(svg) {
@@ -98,7 +98,9 @@ function updateQr() {
     return;
   }
 
-  qrCode.update(getOptions());
+  elements.qr.replaceChildren();
+  qrCode = new QRCodeStyling(getOptions());
+  qrCode.append(elements.qr);
   elements.status.textContent = "Updated";
 }
 
@@ -149,15 +151,24 @@ elements.iconUpload.addEventListener("change", (event) => {
   reader.readAsDataURL(file);
 });
 
-elements.downloadPng.addEventListener("click", () => {
-  updateQr();
-  qrCode.download({ name: fileName(), extension: "png" });
-});
+elements.downloadPng.addEventListener("click", () => downloadQr("png"));
 
-elements.downloadSvg.addEventListener("click", () => {
+elements.downloadSvg.addEventListener("click", () => downloadQr("svg"));
+
+async function downloadQr(extension) {
   updateQr();
-  qrCode.download({ name: fileName(), extension: "svg" });
-});
+  elements.status.textContent = "Preparing download";
+
+  await nextFrame();
+
+  const downloadQrCode = new QRCodeStyling(getOptions());
+  downloadQrCode.download({ name: fileName(), extension });
+  elements.status.textContent = "Downloaded";
+}
+
+function nextFrame() {
+  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
 
 function fileName() {
   try {
