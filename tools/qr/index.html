@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personal QR Builder</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="home-link" href="../../">Back to homepage</a>
+        <h1>QR Code Builder</h1>
+        <p>Create a clean QR code for papers, profiles, projects, and links.</p>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="workspace" aria-label="QR code builder">
+        <div class="controls">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">QR</div>
+            <div>
+              <h2>Customize</h2>
+              <p>Tune the destination, icon, colors, and shape.</p>
+            </div>
+          </div>
+
+          <form class="panel" id="qr-form">
+            <label class="field">
+              <span>Destination URL</span>
+              <input id="qr-data" type="url" value="https://github.com/" placeholder="https://github.com/your-name/project" required>
+            </label>
+
+            <div class="field">
+              <span>Center icon</span>
+              <div class="icon-grid" role="radiogroup" aria-label="Choose center icon">
+                <button class="icon-choice active" type="button" data-icon="github" aria-pressed="true" title="GitHub">
+                  <span class="icon-preview github-icon"></span>
+                </button>
+                <button class="icon-choice" type="button" data-icon="arxiv" aria-pressed="false" title="arXiv">
+                  <span class="icon-preview arxiv-icon">arXiv</span>
+                </button>
+                <button class="icon-choice" type="button" data-icon="link" aria-pressed="false" title="Link">
+                  <span class="icon-preview link-icon"></span>
+                </button>
+                <button class="icon-choice" type="button" data-icon="none" aria-pressed="false" title="No icon">
+                  <span class="icon-preview none-icon"></span>
+                </button>
+              </div>
+              <label class="upload">
+                <input id="icon-upload" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+                <span>Upload custom icon</span>
+              </label>
+            </div>
+
+            <div class="swatch-row" aria-label="QR color settings">
+              <label class="color-field">
+                <span>Dots</span>
+                <input id="dot-color" type="color" value="#1f2933">
+              </label>
+              <label class="color-field">
+                <span>Accent</span>
+                <input id="accent-color" type="color" value="#8b1e3f">
+              </label>
+              <label class="color-field">
+                <span>Canvas</span>
+                <input id="bg-color" type="color" value="#ffffff">
+              </label>
+            </div>
+
+            <div class="grid-two">
+              <label class="field compact">
+                <span>Dots style</span>
+                <select id="dot-style">
+                  <option value="rounded">Rounded</option>
+                  <option value="dots">Dots</option>
+                  <option value="classy-rounded">Classy</option>
+                  <option value="square">Square</option>
+                </select>
+              </label>
+              <label class="field compact">
+                <span>Corner style</span>
+                <select id="corner-style">
+                  <option value="extra-rounded">Soft</option>
+                  <option value="dot">Dot</option>
+                  <option value="square">Square</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="slider-row">
+              <span>Icon size</span>
+              <input id="icon-size" type="range" min="0.18" max="0.42" value="0.28" step="0.01">
+            </label>
+
+            <div class="actions">
+              <button class="primary" type="button" id="download-png">
+                <span aria-hidden="true">↓</span>
+                PNG
+              </button>
+              <button class="secondary" type="button" id="download-svg">
+                <span aria-hidden="true">↓</span>
+                SVG
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="preview-zone">
+          <div class="preview-header">
+            <span>Live preview</span>
+            <strong id="status">Ready</strong>
+          </div>
+          <div class="qr-card">
+            <div id="qr"></div>
+          </div>
+          <p class="hint">Tip: use high contrast colors and test the PNG with your phone before printing.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="../../">Back to homepage</a></p>
+    </footer>
+
+    <script src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
